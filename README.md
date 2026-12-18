@@ -4,13 +4,13 @@ Can you trust a test result after a rebuild? Does a translated label still fit? 
 
 | Free demo | Try this | Full kit |
 | --- | --- | --- |
-| [Agent Handoff Check](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/) | Switch from **New build** to **Fresh pass**. The receipt changes from `STALE` to `MATCH`. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check) |
-| [Multilingual Layout Check](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) | Select **Long code**. Compare the clipped pixels in the single line with the wrapping card. | [US$15 · View kit](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check) |
-| [LaTeX Revision Check](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/) | Select **Compare keys**. Both excerpts have two keys, yet `cloud2024` disappears and `drift2026` appears. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check) |
+| [Agent Handoff Check](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/) | Switch from **New build** to **Fresh pass**. The receipt changes from `STALE` to `MATCH`. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail) |
+| [Multilingual Layout Check](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) | Select **Long code**. Compare the clipped pixels in the single line with the wrapping card. | [US$15 · View kit](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail) |
+| [LaTeX Revision Check](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/) | Select **Compare keys**. Both excerpts have two keys, yet `cloud2024` disappears and `drift2026` appears. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail) |
 
 ## Full tools
 
-These demos are free. We also sell [the three command-line tools together for US$29](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit) or separately at the prices above. Each full download includes test cases, examples, instructions and an optional coding-agent skill. No AI subscription required.
+These demos are free. We also sell [the three command-line tools together for US$29](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=readme&utm_campaign=diffrail) or separately at the prices above. Each full download includes test cases, examples, instructions and an optional coding-agent skill. No AI subscription required.
 
 ## Free agent skills
 
@@ -29,6 +29,25 @@ To install just one, replace `--list` with `--skill diffrail-test-receipt`, or c
 | [diffrail-cite-swap](skills/diffrail-cite-swap/SKILL.md) | “Compare `\cite{a,b}` to `\cite{a,c}`.” | One removed key and one addition, despite equal totals. |
 
 The browser demos work independently. An agent may share inputs with its provider according to your settings. Use sample data or an approved environment.
+
+## Free Claude Code plugins
+
+Add the marketplace once in your terminal, then run the install command for each check you want. Each plugin uses the corresponding skill above. Choose one installation method to avoid loading duplicate instructions.
+
+```sh
+claude plugin marketplace add Mannalex2001/diffrail-checks
+claude plugin install diffrail-test-receipt@diffrail-checks
+claude plugin install diffrail-card-fit@diffrail-checks
+claude plugin install diffrail-cite-swap@diffrail-checks
+```
+
+Start a fresh Claude Code session. Try one case with the free plugin. For repeated checks on project files, the optional command-line kits include local tests and sample reports.
+
+| Ask Claude Code | Optional full tool |
+| --- | --- |
+| `/diffrail-test-receipt:diffrail-test-receipt checkout.total passed on build 18. Can I hand over build 19?` | [Check every required test against a JSON record · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail) |
+| `/diffrail-card-fit:diffrail-card-fit Does the translated title cover the price in this screenshot?` Attach the screenshot. | [Run Chromium checks at ten widths · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail) |
+| `/diffrail-cite-swap:diffrail-cite-swap Which source changed from \cite{north,south} to \cite{north,east}?` | [Compare citation counts and selected file hashes · US$12](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail) |
 
 ## Start in a browser
 

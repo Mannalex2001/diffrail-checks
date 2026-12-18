@@ -1,0 +1,45 @@
+{
+  "name": "diffrail-checks",
+  "description": "Check test evidence, translated layouts and LaTeX revisions with three independent skills.",
+  "owner": {
+    "name": "DiffRail Tools"
+  },
+  "plugins": [
+    {
+      "name": "diffrail-test-receipt",
+      "source": "./skills/diffrail-test-receipt",
+      "description": "Check whether a recorded test pass applies to the build you are about to hand over.",
+      "category": "development",
+      "tags": [
+        "testing",
+        "code-review",
+        "handoff",
+        "ci"
+      ]
+    },
+    {
+      "name": "diffrail-card-fit",
+      "source": "./skills/diffrail-card-fit",
+      "description": "Inspect one translated product card for a clipped title or a price collision.",
+      "category": "design",
+      "tags": [
+        "i18n",
+        "css",
+        "responsive-design",
+        "layout"
+      ]
+    },
+    {
+      "name": "diffrail-cite-swap",
+      "source": "./skills/diffrail-cite-swap",
+      "description": "Compare short LaTeX edits for swapped citation keys, even when source counts match.",
+      "category": "productivity",
+      "tags": [
+        "latex",
+        "citations",
+        "academic-writing",
+        "revision"
+      ]
+    }
+  ]
+}
