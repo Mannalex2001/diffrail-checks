@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LaTeX Revision Check · Free key comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f1;color:#152f35;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:auto;padding:40px 28px}
+header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #b9c7c5;padding-bottom:16px;font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.04em;color:#046253}
+h1{font:500 clamp(32px,5vw,50px)/1.12 Georgia,serif;margin:30px 0 12px;letter-spacing:-.025em}
+p{margin:8px 0 18px;max-width:78ch}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-weight:650}
+textarea{display:block;background:white;color:#142e34;width:100%;border:1px solid #b4c4c4;padding:15px;resize:vertical;margin:6px 0 0;height:145px;border-radius:5px;font:15px/1.6 ui-monospace,monospace}
+button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.35;border:1px solid #176958;color:#146451;background:transparent;padding:11px 19px;border-radius:6px;margin:16px 6px 17px 0;cursor:pointer}
+button:first-of-type{background:#075c51;color:white}
+button:hover{box-shadow:0 0 0 2px #98c8b9}
+:focus-visible{outline:3px solid #c56619;outline-offset:2px}
+article{background:white;border:1px solid #cdd7d4;border-radius:6px;padding:20px 22px}
+h2{font-size:20px;margin:0 0 16px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+h3{font-size:14px;margin:0 0 5px;color:#456268}
+.results div:first-child h3{color:#923619}.results div:nth-child(2) h3{color:#05644a}
+output{overflow-wrap:anywhere;white-space:pre-wrap;font:15px/1.5 ui-monospace,monospace}
+footer{font-size:14px;color:#445d60;margin-top:18px}
+footer p{margin:5px 0}
+@media(max-width:660px){main{padding:22px 16px}section,.results{grid-template-columns:1fr;gap:12px}textarea{height:122px}button{padding:11px 12px}article{padding:16px}}
+</style></head>
+<body><main>
+<header><span>LaTeX Revision Check</span><span>FREE SAMPLE · OFFLINE</span></header>
+<h1>Did a citation disappear?</h1>
+<p>Compare two short excerpts using plain <code>\cite{key}</code> commands. Try the fictional example below, or replace both excerpts with your own.</p>
+<section><label>Before<textarea id="a" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="20000">The first model uses two sources \cite{fern2025,cloud2024}.
+A second mention cites \cite{fern2025}.</textarea></label>
+<label>After<textarea id="b" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="20000">The revision uses a different pair \cite{fern2025,drift2026}.
+The second mention was removed.</textarea></label></section>
+<button id="compare">Compare keys</button><button id="reset">Reset example</button>
+<article aria-live="polite"><h2 id="heading"></h2>
+<div class="results"><div><h3>Removed</h3><output id="removed"></output></div><div><h3>Added</h3><output id="added"></output></div><div><h3>Still present</h3><output id="same"></output></div></div></article>
+<footer><p><strong>Sample limits</strong> · 20,000 characters per box. Plain literal keys only. Examples in comments or verbatim text can be counted. No check for repeated mentions, notes, aliases or custom commands.</p>
+<p><strong>Full Python kit</strong> · Compare two folders, spot frequency changes, see line numbers, check protected files and export JSON.</p>
+<p>Runs inside this page without network requests or local storage. Keep confidential text on a trusted device.</p><p><a style="color:inherit;text-decoration:underline" href="../index.html">All three demos</a> &nbsp; · &nbsp; <a style="color:inherit;text-decoration:underline" href="https://github.com/Mannalex2001/diffrail-checks#full-tools">Documentation and full tools</a></p></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+function keys(text){
+ const result=new Set();
+ for(const m of text.matchAll(/\\cite\s*\{([^{}\\]+)\}/g)){
+  for(const raw of m[1].split(',')){
+   const key=raw.trim();
+   if(key && !/[\s%#*]/.test(key)) result.add(key);
+  }
+ }
+ return result;
+}
+function compare(){
+ const a=keys(get('a').value), b=keys(get('b').value);
+ const removed=[...a].filter(k=>!b.has(k)),added=[...b].filter(k=>!a.has(k)),same=[...a].filter(k=>b.has(k));
+ get('heading').textContent=(a.size+b.size===0)?'No plain citation keys detected':'Distinct keys: '+a.size+' → '+b.size+'  ·  '+(removed.length+added.length)+' added or removed';
+ for(const [id,vals] of Object.entries({removed,added,same})) get(id).textContent=vals.length ? vals.sort().join('\n') : '—';
+}
+get('compare').onclick=compare;
+get('reset').onclick=()=>{for(const id of ['a','b']) get(id).value=get(id).defaultValue;compare()};
+for(const id of ['a','b']) get(id).oninput=()=>{get('heading').textContent='Compare again to refresh the result'; for(const o of document.querySelectorAll('output'))o.textContent='—'};
+compare();
+</script></body></html>

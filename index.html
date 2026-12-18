@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free interactive examples for spotting stale test results, cropped multilingual titles and changed LaTeX citations.">
+<title>DiffRail Tools — Interactive checks</title>
+<style>
+:root{--ink:#16251f;--muted:#4d5f55;--green:#066445;--rust:#a43113;--line:#bfc9be;--paper:#f9f9f1}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(90%,1170px);background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,footer,.intro{display:flex;justify-content:space-between;align-items:center;gap:24px}
+header{padding:22px 0;border-bottom:1px solid var(--ink)}
+strong{display:flex;align-items:center;gap:12px;font-size:21px;letter-spacing:-.05em}
+strong:before{content:"";display:inline-block;width:23px;height:24px;transform:skew(-17deg);background:repeating-linear-gradient(to right,var(--green) 0 5px,transparent 5px 9px);margin-left:4px}
+a{color:inherit;text-underline-offset:4px;font-size:14px;font-weight:600}
+a:hover{color:var(--green)}
+a:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.intro{align-items:flex-end;padding:clamp(42px,6vw,84px) 0 44px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(54px,7.4vw,104px)/.94 Georgia,serif;letter-spacing:-.066em}
+em{color:var(--green);font-weight:400}
+.intro p{max-width:30ch;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em;color:var(--muted);padding-bottom:4px}
+section{border-top:3px solid}
+article{display:grid;grid-template-columns:5% 1fr 30% auto;align-items:center;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+.num,code,small{font:14px/1.6 ui-monospace,"SFMono-Regular",Consolas,monospace}
+.num{align-self:start;color:var(--green);margin-top:4px}
+h2{font-size:clamp(21px,2.25vw,30px);font-weight:600;letter-spacing:-.045em;line-height:1.15}
+article p{margin-top:7px;color:var(--muted);max-width:43ch}
+code{display:block;border-left:1px solid var(--line);padding:5px 0 5px 20px}
+b{color:var(--rust);font-weight:500}
+i{color:var(--green);font-style:normal}
+article a{justify-self:end;background:var(--ink);color:white;text-decoration:none;padding:13px 18px;border-radius:4px;white-space:nowrap}
+article a:hover{background:var(--green);color:white}
+article a:active{transform:translateY(1px)}
+footer{padding:24px 0 40px;color:var(--muted)}
+small{font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:930px){
+article{grid-template-columns:30px 1fr auto;gap:14px}
+code{grid-column:2;padding:0 0 0 12px}
+article a{grid-column:3;grid-row:1/3}
+.intro{flex-direction:column;align-items:start;padding-bottom:32px}
+.intro p{max-width:48ch}
+}
+@media(max-width:580px){
+header,footer{gap:12px}
+strong{font-size:18px;gap:9px}
+header a{font-size:13px}
+article{grid-template-columns:23px 1fr;gap:16px 8px;padding:24px 0}
+article a{grid-column:2;grid-row:3;justify-self:start}
+h1{font-size:clamp(44px,11vw,62px)}
+footer{align-items:start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header><strong>DiffRail Tools</strong><a href="https://github.com/Mannalex2001/diffrail-checks">GitHub docs ↗</a></header>
+<main>
+<div class="intro">
+<h1>What changed<br><em>between drafts?</em></h1>
+<p>Try three free checks in your browser. Change a sample, then see which details need a closer look.</p>
+</div>
+<section aria-label="Interactive demos with sample results">
+<article>
+<span class="num">01</span>
+<div><h2>Agent Handoff Check</h2><p>Match a passing test to the build you’re about to hand over.</p></div>
+<code>Test pass · demo-v18<br><b>Build v19 · stale result</b></code>
+<a href="agent-handoff-check/index.html" aria-label="Open demo for Agent Handoff Check">Open demo →</a>
+</article>
+<article>
+<span class="num">02</span>
+<div><h2>Multilingual Layout Check</h2><p>Edit a bilingual title and compare how much text fits on one line and across several lines.</p></div>
+<code><b>Single line · clipped</b><br><i>Wrapped · full title</i></code>
+<a href="multilingual-layout-check/index.html" aria-label="Open demo for Multilingual Layout Check">Open demo →</a>
+</article>
+<article>
+<span class="num">03</span>
+<div><h2>LaTeX Revision Check</h2><p>Both drafts cite two sources. Find the key that changed between them.</p></div>
+<code><b>− cloud2024</b><br><i>+ drift2026</i></code>
+<a href="latex-revision-check/index.html" aria-label="Open demo for LaTeX Revision Check">Open demo →</a>
+</article>
+</section>
+</main>
+<footer><small>DiffRail Tools / Browser examples</small><a href="https://github.com/Mannalex2001/diffrail-checks">Explore the tools on GitHub ↗</a></footer>
+</body>
+</html>

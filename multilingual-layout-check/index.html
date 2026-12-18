@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Multilingual Layout Check · Try a live title</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ec;color:#163632;margin:0 auto;max-width:880px;padding:36px 22px;font:17px/1.5 system-ui,sans-serif}header{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #b4c3b9;padding-bottom:18px;font:600 12px monospace;letter-spacing:.09em}
+h1{font:normal clamp(34px,6vw,56px)/1.1 Georgia,serif;margin:34px 0 12px;letter-spacing:-.04em}p{margin:0 0 22px;max-width:650px}label{display:block;font-size:14px;font-weight:600}
+input{width:100%;font:inherit;padding:12px;background:white;border-radius:4px;border:1px solid #698078;margin:6px 0 12px;min-width:0}
+button{border:1px solid #a6b8af;background:transparent;color:inherit;padding:8px 14px;border-radius:20px;font:600 13px system-ui;cursor:pointer}button:hover{background:#d2ebd7}button:focus-visible,input:focus-visible{outline:3px solid #c5601a;outline-offset:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap}.both{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
+article{background:#fff;padding:22px 18px;border-top:5px solid #bb4b23;min-width:0}article:nth-child(2){border-color:#217052}
+h2,small{font:600 13px monospace;letter-spacing:.04em;margin:0 0 24px;display:block}
+.row{display:flex;align-items:start;gap:10px;min-height:78px;font-size:18px;margin-bottom:18px}
+.name{flex:1 1 auto;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.price{color:#653711;font:600 16px/27px monospace;flex-shrink:0;background:#f9edd9}
+#bad .name{overflow:hidden;white-space:nowrap}
+output{display:block;color:#8e3819;font-weight:600;border-top:1px solid #d6dfd7;padding-top:13px;font-size:15px}#good output,.ok{color:#21644c}
+footer{font-size:14px;color:#48635b;max-width:735px}footer b{color:#163632}
+@media(max-width:680px){.both{grid-template-columns:minmax(0,1fr)}.row{min-height:38px;margin-bottom:14px}body{padding:22px 15px}article{padding:16px}h2{margin-bottom:16px}}
+</style></head><body>
+<header><span>MULTILINGUAL LAYOUT CHECK</span><span>FREE DEMO</span></header>
+<h1>Will the title fit beside the price?</h1>
+<p>Type a product name or choose an example. Resize the window to see what happens when the text runs out of room.</p>
+<label for="name">Product name</label><input type="text" id="name" maxlength="240" autocomplete="off" value="Coastal walking guide · 北島步道與濕地觀察指南">
+<nav aria-label="Examples"><button type="button">Short label</button><button type="button">Bilingual label</button><button type="button">Long code</button></nav>
+<div class="both">
+<article id="bad"><h2>01 / SINGLE LINE</h2><div class="row"><div class="name" dir="auto"></div><div class="price">$18.00</div></div><output aria-live="polite"></output></article>
+<article id="good"><h2>02 / WRAPPING ALLOWED</h2><div class="row"><div class="name" dir="auto"></div><div class="price">$18.00</div></div><output aria-live="polite"></output></article>
+</div>
+<footer><p><b>How this works</b> &nbsp; This page compares the width needed by each title with the space available. It measures only the example above, in your current browser. No data leaves this page.</p><p><b>Full kit</b> &nbsp; Check your own local cards at ten widths in Chromium. Detect title clipping, price collisions and uneven button rows. Save Markdown, JSON and optional screenshots.</p><p><a style="color:inherit;text-decoration:underline" href="../index.html">All three demos</a> &nbsp; · &nbsp; <a style="color:inherit;text-decoration:underline" href="https://github.com/Mannalex2001/diffrail-checks#full-tools">Documentation and full tools</a></p></footer>
+<script>
+const input=document.getElementById('name');
+const examples=['City trails',input.value,'COASTAL-EDITION-2026-ARCHIVE-TRADITIONAL-CHINESE-ENGLISH-0047'];
+const labels=Array.from(document.querySelectorAll('.name'));
+function measure(){
+ for(const label of labels){
+   const diff=label.scrollWidth-label.clientWidth;
+   const out=label.closest('article').querySelector('output');
+   out.textContent=!input.value.trim()?'Enter a title':diff>1?'Clipped by '+diff+' px':'Fits at this width';
+   out.classList.toggle('ok',diff<=1);
+ }
+}
+function render(){for(const label of labels)label.textContent=input.value;measure()}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{input.value=examples[i];render()});
+input.addEventListener('input',render);
+window.addEventListener('resize',measure);
+render();document.fonts.ready.then(measure);
+</script>
+</body></html>
