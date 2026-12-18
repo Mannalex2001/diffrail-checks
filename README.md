@@ -12,6 +12,24 @@ Can you trust a test result after a rebuild? Does a translated label still fit? 
 
 These demos are free. We also sell [the three command-line tools together for US$29](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit) or separately at the prices above. Each full download includes test cases, examples, instructions and an optional coding-agent skill. No AI subscription required.
 
+## Free agent skills
+
+These short instructions work with supplied examples. Read a skill before installing it. All three consist of text and optional interface metadata. Run the following command in a terminal with Node.js and npm to list them without installing.
+
+```sh
+npx skills add Mannalex2001/diffrail-checks --list
+```
+
+To install just one, replace `--list` with `--skill diffrail-test-receipt`, or choose another name from the table.
+
+| Skill | Example input | What to look for |
+| --- | --- | --- |
+| [diffrail-test-receipt](skills/diffrail-test-receipt/SKILL.md) | “The test passed on build 18. Can I use that for build 19?” | The earlier pass is stale. |
+| [diffrail-card-fit](skills/diffrail-card-fit/SKILL.md) | “My label needs 280 px and its box is 190 px. Is it clipped?” | Verify the overflow setting and visible rendering before deciding. |
+| [diffrail-cite-swap](skills/diffrail-cite-swap/SKILL.md) | “Compare `\cite{a,b}` to `\cite{a,c}`.” | One removed key and one addition, despite equal totals. |
+
+The browser demos work independently. An agent may share inputs with its provider according to your settings. Use sample data or an approved environment.
+
 ## Start in a browser
 
 1. Choose a demo above. For offline use, [download the examples](https://github.com/Mannalex2001/diffrail-checks/archive/refs/heads/codex/demos.zip) and unzip the folder first.
