@@ -34,6 +34,11 @@ section p{margin:0 0 14px}
 footer{font-size:14px;color:#405f56}
 footer p{margin-bottom:12px;max-width:84ch}
 @media(max-width:620px){main{padding:22px 15px}.fields{grid-template-columns:minmax(0,1fr);gap:12px}section{padding:15px}button{padding:8px 12px;font-size:14px}}
+details{margin:18px 0 24px;border-block:1px solid #b4c3b9;padding:12px 0}
+summary{color:#155849;cursor:pointer;font:600 16px/1.5 system-ui,sans-serif}
+details pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+details button{margin:2px 0 4px;min-height:44px}
+details[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -60,15 +65,31 @@ footer p{margin-bottom:12px;max-width:84ch}
 <p id="reason">The receipt names demo-v18. The handoff names demo-v19.</p>
 <p id="action">Repeat checkout.total on demo-v19 and save the result.</p>
 </section>
+<details id="review" hidden>
+<summary>Review note · Preview and save</summary>
+<pre id="note"></pre>
+<button type="button" id="save">Save review note (.txt)</button>
+</details>
 <footer>
 <p><strong>Demo limits</strong> · One fictional check and two builds. This page compares records locally. It never runs tests, opens your repository or grants release approval.</p>
 <p><strong>Full kit</strong> · Compare your own checklist and run record, flag skipped or missing checks, and export a rerun list in Markdown or JSON.</p>
 <p><a style="color:inherit;text-decoration:underline" href="../index.html">All three demos</a> &nbsp; · &nbsp; <a style="color:inherit;text-decoration:underline" href="https://github.com/Mannalex2001/diffrail-checks#full-tools">Documentation and full tools</a></p></footer>
 </main>
 <script>
+const review=document.getElementById('review'), note=document.getElementById('note');
+document.getElementById('save').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([note.textContent+'\n'],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='diffrail-agent-handoff-check.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
 const byId = id => document.getElementById(id);
 const build = byId('build'), test = byId('test');
-const presets = document.querySelectorAll('button');
+const presets = document.querySelectorAll('.presets button');
 function render(){
   const current = build.value;
   const receipt = test.value;
@@ -83,6 +104,14 @@ function render(){
     'There is no recorded result for checkout.total on ' + current + '.';
   byId('action').textContent = matching ? 'Keep this receipt for review with the rest of the checklist.' :
     (receipt ? 'Repeat' : 'Run') + ' checkout.total on ' + current + ' and save the result.';
+  note.textContent=[
+    'DiffRail demo | checkout.total | '+state,
+    'Target build: '+current,
+    'Recorded pass: '+(receipt || 'No receipt'),
+    'Next step: '+byId('action').textContent,
+    'Fictional records only. No test was run.'
+  ].join('\n');
+  review.hidden=false;
   for(const button of presets){
     button.setAttribute('aria-pressed',String(button.dataset.build === current && button.dataset.test === receipt));
   }

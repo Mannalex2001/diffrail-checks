@@ -27,6 +27,11 @@ output{overflow-wrap:anywhere;white-space:pre-wrap;font:15px/1.5 ui-monospace,mo
 footer{font-size:14px;color:#445d60;margin-top:18px}
 footer p{margin:5px 0}
 @media(max-width:660px){main{padding:22px 16px}section,.results{grid-template-columns:1fr;gap:12px}textarea{height:122px}button{padding:11px 12px}article{padding:16px}}
+details{margin:18px 0 24px;border-block:1px solid #b4c3b9;padding:12px 0}
+summary{color:#155849;cursor:pointer;font:600 16px/1.5 system-ui,sans-serif}
+details pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+details button{margin:2px 0 4px;min-height:44px}
+details[hidden]{display:none}
 </style></head>
 <body><main>
 <header><span>LaTeX Revision Check</span><span>FREE SAMPLE · OFFLINE</span></header>
@@ -39,11 +44,27 @@ The second mention was removed.</textarea></label></section>
 <button id="compare">Compare keys</button><button id="reset">Reset example</button>
 <article aria-live="polite"><h2 id="heading"></h2>
 <div class="results"><div><h3>Removed</h3><output id="removed"></output></div><div><h3>Added</h3><output id="added"></output></div><div><h3>Still present</h3><output id="same"></output></div></div></article>
+<details id="review" hidden>
+<summary>Review note · Preview and save</summary>
+<pre id="note"></pre>
+<button type="button" id="save">Save review note (.txt)</button>
+</details>
 <footer><p><strong>Sample limits</strong> · 20,000 characters per box. Plain literal keys only. Examples in comments or verbatim text can be counted. No check for repeated mentions, notes, aliases or custom commands.</p>
 <p><strong>Full Python kit</strong> · Compare two folders, spot frequency changes, see line numbers, check protected files and export JSON.</p>
 <p>Runs inside this page without network requests or local storage. Keep confidential text on a trusted device.</p><p><a style="color:inherit;text-decoration:underline" href="../index.html">All three demos</a> &nbsp; · &nbsp; <a style="color:inherit;text-decoration:underline" href="https://github.com/Mannalex2001/diffrail-checks#full-tools">Documentation and full tools</a></p></footer>
 </main>
 <script>
+const review=document.getElementById('review'), note=document.getElementById('note');
+document.getElementById('save').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([note.textContent+'\n'],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='diffrail-latex-revision-check.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
 const get=id=>document.getElementById(id);
 function keys(text){
  const result=new Set();
@@ -60,9 +81,22 @@ function compare(){
  const removed=[...a].filter(k=>!b.has(k)),added=[...b].filter(k=>!a.has(k)),same=[...a].filter(k=>b.has(k));
  get('heading').textContent=(a.size+b.size===0)?'No plain citation keys detected':'Distinct keys: '+a.size+' → '+b.size+'  ·  '+(removed.length+added.length)+' added or removed';
  for(const [id,vals] of Object.entries({removed,added,same})) get(id).textContent=vals.length ? vals.sort().join('\n') : '—';
+ // Limit exported identifiers to plain key characters, even if the input includes markup.
+ const list=items=>items.map(k=>/^[A-Za-z0-9][A-Za-z0-9_:.+-]{0,119}$/.test(k)?k:'[key omitted]').join(', ')||'none';
+ note.textContent=[
+   'DiffRail demo | LaTeX citation review',
+   get('heading').textContent,
+   'Removed: '+list(removed),
+   'Added: '+list(added),
+   'Next step: '+(removed.length+added.length
+     ? 'Confirm each change against the drafts and bibliography.'
+     : 'Check repeated mentions and unsupported commands manually.'),
+   'Only distinct plain \\cite keys were compared. Comments may count. Sources were not verified.'
+ ].join('\n');
+ review.hidden=false;
 }
 get('compare').onclick=compare;
 get('reset').onclick=()=>{for(const id of ['a','b']) get(id).value=get(id).defaultValue;compare()};
-for(const id of ['a','b']) get(id).oninput=()=>{get('heading').textContent='Compare again to refresh the result'; for(const o of document.querySelectorAll('output'))o.textContent='—'};
+for(const id of ['a','b']) get(id).oninput=()=>{review.hidden=true;note.textContent='';get('heading').textContent='Compare again to refresh the result'; for(const o of document.querySelectorAll('output'))o.textContent='—'};
 compare();
 </script></body></html>

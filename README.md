@@ -8,6 +8,8 @@ Can you trust a test result after a rebuild? Does a translated label still fit? 
 | [Multilingual Layout Check](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) | Select **Long code**. Compare the clipped pixels in the single line with the wrapping card. | [US$15 · View kit](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail) |
 | [LaTeX Revision Check](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/) | Select **Compare keys**. Both excerpts have two keys, yet `cloud2024` disappears and `drift2026` appears. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail) |
 
+Open **Review note** under any result to preview or save a plain text summary for a teammate. A handoff note identifies the build to retest. A layout note records the browser width and the measured overflow without the product name. A citation note lists changed keys without the surrounding prose. Check the note before sharing it.
+
 ## Full tools
 
 These demos are free. We also sell [the three command-line tools together for US$29](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=readme&utm_campaign=diffrail) or separately at the prices above. Each full download includes test cases, examples, instructions and an optional coding-agent skill. No AI subscription required.
