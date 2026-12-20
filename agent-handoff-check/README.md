@@ -28,6 +28,6 @@ The terminal demo keeps the demo-v18 receipt fixed. It prints `MATCH` for demo-v
 
 Both demos run offline with one fictional check and two builds. They never read a repository, run tests or approve a release.
 
-[Agent Handoff Check · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check) reads your checklist and test record from two JSON files. It checks exact revision IDs, flags skipped or missing results and lists the checks to rerun in Markdown or JSON. The kit includes a coding-agent skill, editable templates, three worked examples and a test suite.
+[Agent Handoff Check · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_docs_agent-handoff-check) reads your checklist and test record from two JSON files. It checks exact revision IDs, flags skipped or missing results and lists the checks to rerun in Markdown or JSON. The kit includes a coding-agent skill, editable templates, three worked examples and a test suite.
 
 [See all three demos](../README.md)

@@ -22,6 +22,10 @@ summary{color:#155849;cursor:pointer;font:600 16px/1.5 system-ui,sans-serif}
 details pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
 details button{margin:2px 0 4px;min-height:44px}
 details[hidden]{display:none}
+footer .kit-choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:14px 0 7px}
+.kit-choice a{display:inline-block;background:#155341;color:white;padding:11px 15px;border-radius:5px;text-decoration:none;font:600 15px/1.45 system-ui,sans-serif}
+.kit-choice a:hover{background:#0d3c30;text-decoration:underline}
+.kit-choice a:focus-visible{outline:3px solid #b5491c;outline-offset:3px}
 </style></head><body>
 <header><span>MULTILINGUAL LAYOUT CHECK</span><span>FREE DEMO</span></header>
 <h1>Will the title fit beside the price?</h1>
@@ -37,7 +41,9 @@ details[hidden]{display:none}
 <pre id="note"></pre>
 <button type="button" id="save">Save review note (.txt)</button>
 </details>
-<footer><p><b>How this works</b> &nbsp; This page compares the width needed by each title with the space available. It measures only the example above, in your current browser. No data leaves this page.</p><p><b>Full kit</b> &nbsp; Check your own local cards at ten widths in Chromium. Detect title clipping, price collisions and uneven button rows. Save Markdown, JSON and optional screenshots.</p><p><a style="color:inherit;text-decoration:underline" href="../index.html">All three demos</a> &nbsp; · &nbsp; <a style="color:inherit;text-decoration:underline" href="https://github.com/Mannalex2001/diffrail-checks#full-tools">Documentation and full tools</a></p></footer>
+<footer><p><b>How this works</b> &nbsp; This page compares the width needed by each title with the space available. It measures only the example above, in your current browser. Your sample title stays in your browser.</p><p><b>Full kit</b> &nbsp; Check your own local cards at ten widths in Chromium. Detect title clipping, price collisions and uneven button rows. Save Markdown, JSON and optional screenshots.</p><div class="kit-choice"><a href="https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=diffrail_demos&amp;utm_medium=referral&amp;utm_campaign=diffrail&amp;utm_content=result_multilingual-layout-check" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View full kit · US$15 ↗</a><span>One-time download · Node.js 20+, npm and Chromium</span></div>
+<p>Opens Fourthwall in a new tab. Your demo inputs stay here.</p>
+<p><a style="color:inherit;text-decoration:underline" href="../index.html">All three demos</a> &nbsp; · &nbsp; <a style="color:inherit;text-decoration:underline" href="https://github.com/Mannalex2001/diffrail-checks#full-tools">Compare all kits on GitHub</a></p></footer>
 <script>
 const review=document.getElementById('review'), note=document.getElementById('note');
 document.getElementById('save').onclick=()=>{

@@ -4,9 +4,9 @@ Can you trust a test result after a rebuild? Does a translated label still fit? 
 
 | Free demo | Try this | Full kit |
 | --- | --- | --- |
-| [Agent Handoff Check](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/) | Switch from **New build** to **Fresh pass**. The receipt changes from `STALE` to `MATCH`. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail) |
-| [Multilingual Layout Check](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) | Select **Long code**. Compare the clipped pixels in the single line with the wrapping card. | [US$15 · View kit](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail) |
-| [LaTeX Revision Check](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/) | Select **Compare keys**. Both excerpts have two keys, yet `cloud2024` disappears and `drift2026` appears. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail) |
+| [Agent Handoff Check](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/) | Switch from **New build** to **Fresh pass**. The receipt changes from `STALE` to `MATCH`. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_table_agent-handoff-check) |
+| [Multilingual Layout Check](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) | Select **Long code**. Compare the clipped pixels in the single line with the wrapping card. | [US$15 · View kit](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_table_multilingual-layout-check) |
+| [LaTeX Revision Check](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/) | Select **Compare keys**. Both excerpts have two keys, yet `cloud2024` disappears and `drift2026` appears. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_table_latex-revision-check) |
 
 Open **Review note** under any result to preview or save a plain text summary for a teammate. A handoff note identifies the build to retest. A layout note records the browser width and the measured overflow without the product name. A citation note lists changed keys without the surrounding prose. Check the note before sharing it.
 
@@ -20,7 +20,7 @@ The browser checks are free. Each optional kit is a one-time download for your c
 | [Multilingual Layout · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=full_tools_multilingual-layout-check) | Node.js 20+ and npm. Download Playwright and Chromium on first setup. | Across 10 widths the broken grid produced 25 findings and the fixed grid produced 0. For your own grid, use local HTML and configure the CSS selectors. |
 | [LaTeX Revision · US$12](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=full_tools_latex-revision-check) | Python 3.10+ with the standard library | Both drafts have 2 distinct keys. The report locates a swap on line 4, a missing repeat on line 5 and a changed data file. Check the sources yourself before submitting. |
 
-Need all three? The [US$29 bundle](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=full_tools_bundle) saves US$10 compared with buying each kit separately. Each kit includes sample files, tests, instructions and an optional coding-agent skill.
+Need all three? The [US$29 bundle](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=full_tools_bundle) saves US$10 compared with buying each kit separately. Choose the bundle alone to avoid paying twice. Each kit includes sample files, tests, instructions and an optional coding-agent skill.
 
 ### What to expect on your first run
 
@@ -65,9 +65,9 @@ Start a fresh Claude Code session. Try one case with the free plugin. For repeat
 
 | Ask Claude Code | Optional full tool |
 | --- | --- |
-| `/diffrail-test-receipt:diffrail-test-receipt checkout.total passed on build 18. Can I hand over build 19?` | [Check every required test against a JSON record · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail) |
-| `/diffrail-card-fit:diffrail-card-fit Does the translated title cover the price in this screenshot?` Attach the screenshot. | [Run Chromium checks at ten widths · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail) |
-| `/diffrail-cite-swap:diffrail-cite-swap Which source changed from \cite{north,south} to \cite{north,east}?` | [Compare citation counts and selected file hashes · US$12](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail) |
+| `/diffrail-test-receipt:diffrail-test-receipt checkout.total passed on build 18. Can I hand over build 19?` | [Check every required test against a JSON record · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail&utm_content=plugin_table_agent-handoff-check) |
+| `/diffrail-card-fit:diffrail-card-fit Does the translated title cover the price in this screenshot?` Attach the screenshot. | [Run Chromium checks at ten widths · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail&utm_content=plugin_table_multilingual-layout-check) |
+| `/diffrail-cite-swap:diffrail-cite-swap Which source changed from \cite{north,south} to \cite{north,east}?` | [Compare citation counts and selected file hashes · US$12](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail&utm_content=plugin_table_latex-revision-check) |
 
 ## Usage
 
@@ -87,4 +87,4 @@ Prefer a terminal? Download [try_handoff.py](agent-handoff-check/try_handoff.py)
 - **[Layout](multilingual-layout-check/README.md)** measures two sample cards at your current width. Fonts and window size affect the result. The full kit uses Node.js 20+ and Playwright to inspect your local grids at ten widths. Initial setup downloads Playwright and Chromium.
 - **[LaTeX](latex-revision-check/README.md)** compares distinct keys in plain `\cite{one,two}` commands. Comments can count and repeated mentions collapse into one key. The Python kit compares folders, locates source lines, counts mentions and checks protected files.
 
-The demos run locally. Use a trusted browser for private text. Review findings before making a release or submission decision.
+The demos run locally. Shop links open Fourthwall, where the store uses Google Analytics. These links identify the demo or documentation page and product. They never include your inputs or review notes. Use a trusted browser for private text. Review findings before making a release or submission decision.
