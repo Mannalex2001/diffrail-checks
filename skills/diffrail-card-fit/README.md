@@ -2,7 +2,7 @@
 
 Inspect one translated product card for a clipped title or a price collision.
 
-## Try a case
+## Usage
 
 > A Traditional Chinese product title needs 280 CSS pixels in a 190-pixel box. What evidence would show whether the label is clipped or overlaps the price?
 
@@ -11,6 +11,14 @@ Expect a request to check the clipping ancestor, visible text and price rectangl
 Provide a screenshot or a trusted local preview. A screenshot alone supports visual observations. Accurate measurements require a rendered page.
 
 [Try the free browser example](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) with sample data. No account or installation needed.
+
+### Browser example
+
+Select **Bilingual label**, narrow the window and compare the two cards. The number of clipped pixels depends on fonts and window size. Open **Review note** to preview or save the result as text.
+
+![The bilingual title clips on one line and fits when wrapping is allowed.](https://raw.githubusercontent.com/Mannalex2001/diffrail-checks/codex/demos/screenshots/multilingual-layout-check.png)
+
+The example measures its own cards. To check a real shop layout, the command-line kit needs a local page, CSS selectors and Chromium. A public shop URL alone is insufficient.
 
 ## Optional command-line tool
 
@@ -28,3 +36,5 @@ claude plugin install diffrail-card-fit@diffrail-checks
 Start a fresh session and ask Claude to review the example above. See the [skill instructions](SKILL.md).
 
 This plugin contains text instructions. No hooks or external services are bundled. Your selected AI provider handles any content you give it. [Usage terms](LICENSE).
+
+[Share feedback on this example](https://github.com/Mannalex2001/diffrail-checks/issues/new?title=Multilingual%20Layout%20example%20feedback). GitHub issues are public. Use fictional examples and leave out private text, code and account details.

@@ -2,7 +2,7 @@
 
 Check whether a recorded test pass applies to the build you are about to hand over.
 
-## Try a case
+## Usage
 
 > The checkout.total test passed on immutable build 18. We are handing over build 19 with the same browser and configuration. Does that pass cover the handoff?
 
@@ -11,6 +11,14 @@ Expect a stale result. A passing run on the earlier build is useful history. The
 This check compares one named test with the supplied target build. It never runs a test or approves a release.
 
 [Try the free browser example](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/) with sample data. No account or installation needed.
+
+### Browser example
+
+Compare **New build**, **Fresh pass** and **Missing receipt**. The last case means we have no record. The test may still have run. Open **Review note** to preview or save the result as text.
+
+![Build 19 needs a new checkout test because the receipt covers build 18.](https://raw.githubusercontent.com/Mannalex2001/diffrail-checks/codex/demos/screenshots/agent-handoff-check.png)
+
+For a real handoff, use an immutable build ID. Keep the test suite version, configuration and run date alongside the receipt. Separate skipped checks from missing records. The command-line kit compares the supplied revision IDs and check results. It cannot authenticate the build or determine when a test ran.
 
 ## Optional command-line tool
 
@@ -28,3 +36,5 @@ claude plugin install diffrail-test-receipt@diffrail-checks
 Start a fresh session and ask Claude to review the example above. See the [skill instructions](SKILL.md).
 
 This plugin contains text instructions. No hooks or external services are bundled. Your selected AI provider handles any content you give it. [Usage terms](LICENSE).
+
+[Share feedback on this example](https://github.com/Mannalex2001/diffrail-checks/issues/new?title=Agent%20Handoff%20example%20feedback). GitHub issues are public. Use fictional examples and leave out private text, code and account details.

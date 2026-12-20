@@ -12,19 +12,25 @@ Open **Review note** under any result to preview or save a plain text summary fo
 
 ## Full tools
 
-The browser checks above are free. For your own files, choose one command-line kit above or [get all three for US$29](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=readme&utm_campaign=diffrail). Buying all three separately costs US$39. Each kit runs independently and includes examples, tests, instructions and an optional coding-agent skill. No AI subscription required.
-
-### What to expect on your first run
-
-Unzip the download on a computer. For the bundle, open `START-HERE.txt` and pick one tool. Open a terminal in that tool’s folder and follow the sample in its `README.md` before trying your own files.
+The browser checks are free. Each optional kit is a one-time download for your computer. You can use it without an AI subscription.
 
 | Kit | Setup | What we saw with the included examples |
 | --- | --- | --- |
-| Agent Handoff | Python 3.10+ with the standard library | On build 19, all 3 checks match the fresh record. Switch to the build 18 record and 0 of 3 match. The report lists what needs a rerun. It never runs tests or grants approval. |
-| Multilingual Layout | Node.js 20+ and npm. Download Playwright and Chromium on first setup. | Across 10 widths the broken grid produced 25 findings and the fixed grid produced 0. For your own grid, use local HTML and configure the CSS selectors. |
-| LaTeX Revision | Python 3.10+ with the standard library | Both drafts have 2 distinct keys. The report locates a swap on line 4, a missing repeat on line 5 and a changed data file. Check the sources yourself before submitting. |
+| [Agent Handoff · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=full_tools_agent-handoff-check) | Python 3.10+ with the standard library | On build 19, all 3 checks match the fresh record. Switch to the build 18 record and 0 of 3 match. The report lists what needs a rerun. It never runs tests or grants approval. |
+| [Multilingual Layout · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=full_tools_multilingual-layout-check) | Node.js 20+ and npm. Download Playwright and Chromium on first setup. | Across 10 widths the broken grid produced 25 findings and the fixed grid produced 0. For your own grid, use local HTML and configure the CSS selectors. |
+| [LaTeX Revision · US$12](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=full_tools_latex-revision-check) | Python 3.10+ with the standard library | Both drafts have 2 distinct keys. The report locates a swap on line 4, a missing repeat on line 5 and a changed data file. Check the sources yourself before submitting. |
+
+Need all three? The [US$29 bundle](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=full_tools_bundle) saves US$10 compared with buying each kit separately. Each kit includes sample files, tests, instructions and an optional coding-agent skill.
+
+### What to expect on your first run
+
+Unzip the download. If you chose the bundle, start with `START-HERE.txt`. Open a terminal in your chosen kit’s folder and follow the example in its `README.md`.
 
 The examples with deliberate changes return exit code `1` to flag findings for review. Start with the report to see which check triggered it.
+
+### Where did you get stuck?
+
+[Share a public note on GitHub](https://github.com/Mannalex2001/diffrail-checks/issues/new). Name the demo, the step you tried and what you expected to see. Use fictional examples. Leave out personal details, private files, order information and unpublished work.
 
 ## Free agent skills
 
@@ -63,7 +69,11 @@ Start a fresh Claude Code session. Try one case with the free plugin. For repeat
 | `/diffrail-card-fit:diffrail-card-fit Does the translated title cover the price in this screenshot?` Attach the screenshot. | [Run Chromium checks at ten widths · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail) |
 | `/diffrail-cite-swap:diffrail-cite-swap Which source changed from \cite{north,south} to \cite{north,east}?` | [Compare citation counts and selected file hashes · US$12](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=plugin&utm_campaign=diffrail) |
 
-## Start in a browser
+## Usage
+
+Open a free [handoff](https://github.com/Mannalex2001/diffrail-checks/blob/codex/demos/skills/diffrail-test-receipt/README.md#browser-example), [layout](https://github.com/Mannalex2001/diffrail-checks/blob/codex/demos/skills/diffrail-card-fit/README.md#browser-example) or [citation](https://github.com/Mannalex2001/diffrail-checks/blob/codex/demos/skills/diffrail-cite-swap/README.md#browser-example) walkthrough to see its screenshot and expected result.
+
+### Start in a browser
 
 1. Choose a demo above. For offline use, [download the examples](https://github.com/Mannalex2001/diffrail-checks/archive/refs/heads/codex/demos.zip) and unzip the folder first.
 2. Open the file in a browser with JavaScript enabled. Each page works offline on its own, with no account or installation.
