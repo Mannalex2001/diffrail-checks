@@ -12,7 +12,19 @@ Open **Review note** under any result to preview or save a plain text summary fo
 
 ## Full tools
 
-These demos are free. We also sell [the three command-line tools together for US$29](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=readme&utm_campaign=diffrail) or separately at the prices above. Each full download includes test cases, examples, instructions and an optional coding-agent skill. No AI subscription required.
+The browser checks above are free. For your own files, choose one command-line kit above or [get all three for US$29](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=readme&utm_campaign=diffrail). Buying all three separately costs US$39. Each kit runs independently and includes examples, tests, instructions and an optional coding-agent skill. No AI subscription required.
+
+### What to expect on your first run
+
+Unzip the download on a computer. For the bundle, open `START-HERE.txt` and pick one tool. Open a terminal in that tool’s folder and follow the sample in its `README.md` before trying your own files.
+
+| Kit | Setup | What we saw with the included examples |
+| --- | --- | --- |
+| Agent Handoff | Python 3.10+ with the standard library | On build 19, all 3 checks match the fresh record. Switch to the build 18 record and 0 of 3 match. The report lists what needs a rerun. It never runs tests or grants approval. |
+| Multilingual Layout | Node.js 20+ and npm. Download Playwright and Chromium on first setup. | Across 10 widths the broken grid produced 25 findings and the fixed grid produced 0. For your own grid, use local HTML and configure the CSS selectors. |
+| LaTeX Revision | Python 3.10+ with the standard library | Both drafts have 2 distinct keys. The report locates a swap on line 4, a missing repeat on line 5 and a changed data file. Check the sources yourself before submitting. |
+
+The examples with deliberate changes return exit code `1` to flag findings for review. Start with the report to see which check triggered it.
 
 ## Free agent skills
 
