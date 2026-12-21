@@ -24,6 +24,16 @@ For a real handoff, use an immutable build ID. Keep the test suite version, conf
 
 Compare a JSON checklist with a test record and export a Markdown or JSON handoff with [Agent Handoff Check · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=diffrail-test-receipt). This is a separate one-time purchase. The plugin below stays free.
 
+## Install just this skill
+
+Read [the skill instructions](SKILL.md) first. With Node.js and npm, run the command below in your project and choose your agent. If you use the Claude Code plugin below, skip this step.
+
+```sh
+npx skills add Mannalex2001/diffrail-checks --skill diffrail-test-receipt
+```
+
+The Skills CLI collects [installation telemetry](https://skills.sh/docs/cli) by default. The browser example works without an installation.
+
 ## Install in Claude Code
 
 Use a current version of Claude Code. Add the marketplace once, then install this free plugin.

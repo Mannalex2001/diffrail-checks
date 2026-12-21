@@ -24,6 +24,16 @@ The command-line kit compares one main source across two folders. It lists chang
 
 Compare two project folders, locate changed citation counts by source line and check protected files with [LaTeX Revision Check · US$12](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=diffrail-cite-swap). This is a separate one-time purchase. The plugin below stays free.
 
+## Install just this skill
+
+Read [the skill instructions](SKILL.md) first. With Node.js and npm, run the command below in your project and choose your agent. If you use the Claude Code plugin below, skip this step.
+
+```sh
+npx skills add Mannalex2001/diffrail-checks --skill diffrail-cite-swap
+```
+
+The Skills CLI collects [installation telemetry](https://skills.sh/docs/cli) by default. The browser example works without an installation.
+
 ## Install in Claude Code
 
 Use a current version of Claude Code. Add the marketplace once, then install this free plugin.

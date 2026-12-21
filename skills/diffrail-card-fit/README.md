@@ -24,6 +24,18 @@ The example measures its own cards. To check a real shop layout, the command-lin
 
 Test your local product grid in Chromium at ten widths and review the flagged elements with [Multilingual Layout Check · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=diffrail-card-fit). This is a separate one-time purchase. The plugin below stays free.
 
+**Example for a client review.** The included broken grid flagged 25 findings across ten viewport widths. The corrected example flagged zero. For your own review, keep the same selectors and widths across both runs and attach the before and after reports. These counts describe the sample grids only.
+
+## Install just this skill
+
+Read [the skill instructions](SKILL.md) first. With Node.js and npm, run the command below in your project and choose your agent. If you use the Claude Code plugin below, skip this step.
+
+```sh
+npx skills add Mannalex2001/diffrail-checks --skill diffrail-card-fit
+```
+
+The Skills CLI collects [installation telemetry](https://skills.sh/docs/cli) by default. The browser example works without an installation.
+
 ## Install in Claude Code
 
 Use a current version of Claude Code. Add the marketplace once, then install this free plugin.
