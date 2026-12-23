@@ -20,9 +20,11 @@ Select **Bilingual label**, narrow the window and compare the two cards. The num
 
 The example measures its own cards. To check a real shop layout, the command-line kit needs a local page, CSS selectors and Chromium. A public shop URL alone is insufficient.
 
+[Read the Skillstore listing](https://skillstore.io/skills/mannalex2001-diffrail-card-fit) or [get the free offline exercises](https://github.com/Mannalex2001/diffrail-checks/releases/tag/demos-v1.2.0). The attached ZIP includes a blank review card for this example.
+
 ## Optional command-line tool
 
-Test your local product grid in Chromium at ten widths and review the flagged elements with [Multilingual Layout Check · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=diffrail-card-fit). This is a separate one-time purchase. The plugin below stays free.
+Test your local product grid in Chromium at ten widths and review the flagged elements with [Multilingual Layout Check · US$15](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=cards_diffrail-card-fit). This is a separate one-time purchase. The plugin below stays free.
 
 **Example for a client review.** The included broken grid flagged 25 findings across ten viewport widths. The corrected example flagged zero. For your own review, keep the same selectors and widths across both runs and attach the before and after reports. These counts describe the sample grids only.
 

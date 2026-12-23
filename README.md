@@ -10,6 +10,8 @@ Can you trust a test result after a rebuild? Does a translated label still fit? 
 
 Open **Review note** under any result to preview or save a plain text summary for a teammate. A handoff note identifies the build to retest. A layout note records the browser width and the measured overflow without the product name. A citation note lists changed keys without the surrounding prose. Check the note before sharing it.
 
+[Download the free offline review cards and examples](https://github.com/Mannalex2001/diffrail-checks/releases/tag/demos-v1.2.0). Under **Assets**, choose `diffrail-free-1.2.0.zip`. Extract it and open `REVIEW-CARDS.txt` beside `index.html`. The three blank cards give you a place to record a retest, two layout measurements or a citation decision.
+
 ## Full tools
 
 The browser checks are free. Each optional kit is a one-time download for your computer. You can use it without an AI subscription.
@@ -33,6 +35,14 @@ The examples with deliberate changes return exit code `1` to flag findings for r
 [Share a public note on GitHub](https://github.com/Mannalex2001/diffrail-checks/issues/new). Name the demo, the step you tried and what you expected to see. Use fictional examples. Leave out personal details, private files, order information and unpublished work.
 
 ## Free agent skills
+
+Read the three public listings on Skillstore before choosing a skill. You can try the same task in a browser without installing anything.
+
+| Skillstore listing | Browser exercise | What to record |
+| --- | --- | --- |
+| [Test Receipt](https://skillstore.io/skills/mannalex2001-diffrail-test-receipt) | [Choose Missing receipt, then New build](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/) | Which build still needs a test? |
+| [Card Fit](https://skillstore.io/skills/mannalex2001-diffrail-card-fit) | [Select Long code and narrow the window](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) | At the same width, does wrapping recover the clipped text? |
+| [Cite Swap](https://skillstore.io/skills/mannalex2001-diffrail-cite-swap) | [Restore cloud2024 in place of drift2026](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/) | Compare again. Which repeated mention is still missing? |
 
 These short instructions work with supplied examples. Read a skill before installing it. All three consist of text and optional interface metadata. Run the following command in a terminal with Node.js and npm to list them without installing.
 

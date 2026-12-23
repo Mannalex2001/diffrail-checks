@@ -20,9 +20,11 @@ Compare **New build**, **Fresh pass** and **Missing receipt**. The last case mea
 
 For a real handoff, use an immutable build ID. Keep the test suite version, configuration and run date alongside the receipt. Separate skipped checks from missing records. The command-line kit compares the supplied revision IDs and check results. It cannot authenticate the build or determine when a test ran.
 
+[Read the Skillstore listing](https://skillstore.io/skills/mannalex2001-diffrail-test-receipt) or [get the free offline exercises](https://github.com/Mannalex2001/diffrail-checks/releases/tag/demos-v1.2.0). The attached ZIP includes a blank review card for this example.
+
 ## Optional command-line tool
 
-Compare a JSON checklist with a test record and export a Markdown or JSON handoff with [Agent Handoff Check · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=diffrail-test-receipt). This is a separate one-time purchase. The plugin below stays free.
+Compare a JSON checklist with a test record and export a Markdown or JSON handoff with [Agent Handoff Check · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=cards_diffrail-test-receipt). This is a separate one-time purchase. The plugin below stays free.
 
 ## Install just this skill
 
