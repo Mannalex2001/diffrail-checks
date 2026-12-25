@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交付前試三個檢查：測試版本、雙語排版、LaTeX 引用 | DiffRail</title>
+<meta name="description" content="用三個免費瀏覽器例子，核對測試紀錄、檢查雙語商品名有冇被截短，以及找出 LaTeX 引用變動。免登入，可離線試用。">
+<link rel="canonical" href="https://mannalex2001.github.io/diffrail-checks/zh-hant/">
+<link rel="alternate" hreflang="zh-Hant" href="https://mannalex2001.github.io/diffrail-checks/zh-hant/">
+<link rel="alternate" hreflang="en" href="https://mannalex2001.github.io/diffrail-checks/">
+<style>
+body{background:#f9f9f1;color:#16251f;font:1rem/1.8 system-ui,sans-serif;width:min(89%,760px);margin:0 auto 4rem;overflow-wrap:anywhere}
+header,section{border-bottom:1px solid #bfc9be;padding:1.5rem 0}header{display:flex;justify-content:space-between}
+h1,h2{line-height:1.4;margin:.4em 0}h1{font-size:clamp(2rem,6vw,3.3rem);margin-top:1em}h2{font-size:1.35rem}
+a{color:#066445;text-underline-offset:4px}b{color:#963c1f}code{font-size:1em}p{margin:.7em 0}
+.demo{display:inline-block;background:#16251f;color:white;border-radius:.3em;padding:.5em 1em;text-decoration:none}
+a:focus-visible{outline:3px solid #b65521;outline-offset:4px}small{font-size:.92rem;color:#40564b}
+</style>
+</head>
+<body>
+<header><strong>DiffRail Tools</strong><a lang="en" href="../index.html">English</a></header>
+<main>
+<h1>交付之前，邊度最易睇漏？</h1>
+<p>揀一個例子，跟住英文按鈕試一次。三個示範都免費，免登入，輸入內容留喺瀏覽器。展開 <strong>Review note</strong> 可以儲存文字紀錄，分享前請先檢查內容。</p>
+<section>
+<b>01 ／ 測試交接</b>
+<h2>第 18 版通過測試，第 19 版可以交付嗎？</h2>
+<p>按 <strong>New build</strong>，你會見到 <code>STALE</code>。紀錄只證明第 18 版通過。按 <strong>Fresh pass</strong> 換成第 19 版紀錄，結果變成 <code>MATCH</code>。示範用虛構紀錄，實際交付前仍要重跑測試。</p>
+<a class="demo" href="../agent-handoff-check/index.html">試對版本 →</a>
+<p><small>要核對自己嘅測試清單同 JSON 紀錄？需要 Python 3.10 以上。</small><br>
+<a href="https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=diffrail_demos&amp;utm_medium=referral&amp;utm_campaign=diffrail&amp;utm_content=zh_hant_agent-handoff-check" rel="noreferrer noopener" referrerpolicy="no-referrer">Agent Handoff Check · US$12 ↗</a></p>
+</section>
+<section>
+<b>02 ／ 雙語排版</b>
+<h2>手機畫面仲睇唔睇到商品型號？</h2>
+<p>按 <strong>Bilingual label</strong>，再按 <strong>Long code</strong>。比較單行同容許換行兩張卡，縮窄視窗，留意型號尾幾位同裁走嘅像素。字體同畫面闊度都會影響結果。</p>
+<a class="demo" href="../multilingual-layout-check/index.html">試改商品名 →</a>
+<p><small>要測本機 HTML 商品列表嘅十種闊度？需要 Node.js 20 以上、Playwright 同 Chromium。</small><br>
+<a href="https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=diffrail_demos&amp;utm_medium=referral&amp;utm_campaign=diffrail&amp;utm_content=zh_hant_multilingual-layout-check" rel="noreferrer noopener" referrerpolicy="no-referrer">Multilingual Layout Check · US$15 ↗</a></p>
+</section>
+<section>
+<b>03 ／ LaTeX 引用</b>
+<h2>兩稿都引咗兩篇文，點解仲要對？</h2>
+<p>按 <strong>Compare keys</strong>。兩稿各有兩個不同引用鍵，但 <code>cloud2024</code> 換成咗 <code>drift2026</code>。將後者改返原名再比較，兩組鍵相同，第二句仍漏咗一次引用。請自行核實原文同來源。</p>
+<a class="demo" href="../latex-revision-check/index.html">試對引用鍵 →</a>
+<p><small>要逐行比較兩個專案資料夾嘅引用次數？需要 Python 3.10 以上。</small><br>
+<a href="https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=diffrail_demos&amp;utm_medium=referral&amp;utm_campaign=diffrail&amp;utm_content=zh_hant_latex-revision-check" rel="noreferrer noopener" referrerpolicy="no-referrer">LaTeX Revision Check · US$12 ↗</a></p>
+</section>
+<section>
+<h2>三款都用得着？</h2>
+<p>三款命令列工具都係一次付款下載。單買合共 US$39，套裝慳 US$10。揀套裝就唔使再加單件。購買連結會前往 Fourthwall。</p>
+<a href="https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=diffrail_demos&amp;utm_medium=referral&amp;utm_campaign=diffrail&amp;utm_content=zh_hant_diffrail-toolkit" rel="noreferrer noopener" referrerpolicy="no-referrer">DiffRail Toolkit · US$29 ↗</a>
+</section>
+<p><a href="https://github.com/Mannalex2001/diffrail-checks/releases/tag/demos-v1.2.0">下載免費英文離線示範及覆核卡</a>，解壓後打開 <code>index.html</code>。</p>
+</main>
+</body>
+</html>

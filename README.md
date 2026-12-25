@@ -1,5 +1,7 @@
 # DiffRail Tools · Free demos
 
+[繁體中文試用指南 · 測試交接、雙語排版、LaTeX 引用](https://mannalex2001.github.io/diffrail-checks/zh-hant/)
+
 Can you trust a test result after a rebuild? Does a translated label still fit? Did a citation vanish during editing? Try each check in your browser with a fictional example.
 
 | Free demo | Try this | Full kit |
