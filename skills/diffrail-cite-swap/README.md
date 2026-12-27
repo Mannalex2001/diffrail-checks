@@ -20,7 +20,7 @@ Select **Compare keys**. Both excerpts contain two distinct keys. The removed an
 
 The command-line kit compares one main source across two folders. It lists changed keys and mention counts by line, and flags changes in selected files. Verify the sources and any included chapters separately.
 
-[Read the Skillstore listing](https://skillstore.io/skills/mannalex2001-diffrail-cite-swap) or [get the free offline exercises](https://github.com/Mannalex2001/diffrail-checks/releases/tag/demos-v1.2.0). The attached ZIP includes a blank review card for this example.
+[Read the Skillstore listing](https://skillstore.io/skills/mannalex2001-diffrail-cite-swap) or [get the free offline exercises](https://github.com/Mannalex2001/diffrail-checks/releases/latest). The attached ZIP includes a blank review card for this example.
 
 ## Optional command-line tool
 

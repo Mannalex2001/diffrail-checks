@@ -84,6 +84,7 @@ footer .kit-choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;m
 <details id="review" hidden>
 <summary>Review note · Preview and save</summary>
 <pre id="note"></pre>
+<p>Filename · <code id="filename" style="overflow-wrap:anywhere"></code></p>
 <button type="button" id="save">Save review note (.txt)</button>
 </details>
 <footer>
@@ -104,7 +105,7 @@ document.getElementById('save').onclick=()=>{
   const url=URL.createObjectURL(new Blob([note.textContent+'\n'],{type:'text/plain;charset=utf-8'}));
   const link=document.createElement('a');
   link.href=url;
-  link.download='diffrail-agent-handoff-check.txt';
+  link.download=byId('filename').textContent;
   document.body.append(link);
   link.click();
   link.remove();
@@ -127,6 +128,7 @@ function render(){
     'There is no recorded result for checkout.total on ' + current + '.';
   byId('action').textContent = matching ? 'Keep this receipt for review with the rest of the checklist.' :
     (receipt ? 'Repeat' : 'Run') + ' checkout.total on ' + current + ' and save the result.';
+  byId('filename').textContent='checkout.total_target-'+current.slice(5)+'_pass-'+(receipt.slice(5)||'none')+'_'+state+'.txt';
   note.textContent=[
     'DiffRail demo | checkout.total | '+state,
     'Target build: '+current,

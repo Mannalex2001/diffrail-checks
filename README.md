@@ -12,7 +12,7 @@ Can you trust a test result after a rebuild? Does a translated label still fit? 
 
 Open **Review note** under any result to preview or save a plain text summary for a teammate. A handoff note identifies the build to retest. A layout note records the browser width and the measured overflow without the product name. A citation note lists changed keys without the surrounding prose. Check the note before sharing it.
 
-[Download the free offline review cards and examples](https://github.com/Mannalex2001/diffrail-checks/releases/tag/demos-v1.2.0). Under **Assets**, choose `diffrail-free-1.2.0.zip`. Extract it and open `REVIEW-CARDS.txt` beside `index.html`. The three blank cards give you a place to record a retest, two layout measurements or a citation decision.
+[Download the free offline review cards and examples](https://github.com/Mannalex2001/diffrail-checks/releases/latest). Under **Assets**, choose `diffrail-free-*.zip`. Extract it and open `REVIEW-CARDS.txt` beside `index.html`. The three blank cards give you a place to record a retest, two layout measurements or a citation decision.
 
 ## Full tools
 

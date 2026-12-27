@@ -12,7 +12,12 @@ Download [index.html](index.html) and open it locally with JavaScript enabled. P
 | Fresh pass | demo-v19 | Passed on demo-v19 | MATCH |
 | Missing receipt | demo-v19 | None | MISSING |
 
-A missing receipt means you have no record to review. The test itself may still have run.
+Open **Review note** to see the filename before saving. The target tells you where to rerun the check.
+
+- `checkout.total_target-v19_pass-v18_STALE.txt` means rerun on demo-v19.
+- `checkout.total_target-v18_pass-v19_STALE.txt` means rerun on demo-v18.
+
+Saving the same case twice may add a browser suffix. A missing receipt means you have no record to review. The test itself may still have run.
 
 ## Try it in a terminal
 

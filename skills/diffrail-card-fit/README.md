@@ -20,7 +20,7 @@ Select **Bilingual label**, narrow the window and compare the two cards. The num
 
 The example measures its own cards. To check a real shop layout, the command-line kit needs a local page, CSS selectors and Chromium. A public shop URL alone is insufficient.
 
-[Read the Skillstore listing](https://skillstore.io/skills/mannalex2001-diffrail-card-fit) or [get the free offline exercises](https://github.com/Mannalex2001/diffrail-checks/releases/tag/demos-v1.2.0). The attached ZIP includes a blank review card for this example.
+[Read the Skillstore listing](https://skillstore.io/skills/mannalex2001-diffrail-card-fit) or [get the free offline exercises](https://github.com/Mannalex2001/diffrail-checks/releases/latest). The attached ZIP includes a blank review card for this example.
 
 ## Optional command-line tool
 
