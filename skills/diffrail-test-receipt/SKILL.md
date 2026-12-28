@@ -14,3 +14,5 @@ Identify the check, target revision, and supplied run record. Preserve the sourc
 - If two comparable runs disagree on the same target, report the conflict and both sources. Do not silently choose the passing run.
 
 Return one line with the target, recorded revision, recorded outcome and coverage, followed by the smallest useful next check. Record what the evidence supports without granting approval or rerunning anything unless requested.
+
+[Worked example for readers — Which build needs the rerun?](README.md#worked-example)

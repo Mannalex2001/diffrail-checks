@@ -13,3 +13,5 @@ Keep the original and revision separate. Use supplied excerpts or scoped local t
 4. Compare original-only and revision-only keys. Give both line locations for an apparent exchange. Ask the author to verify whether neighboring differences represent a deliberate replacement. If only frequency changed, identify the key and both counts.
 
 Report removed, added, changed counts and unresolved syntax separately. Preserve commands as evidence. Limit conclusions to the excerpts. Citation coverage and the accuracy of the source still require independent review.
+
+[Worked example for readers — Can the same keys hide a missing citation?](README.md#worked-example)

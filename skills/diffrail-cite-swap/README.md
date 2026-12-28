@@ -22,9 +22,17 @@ The command-line kit compares one main source across two folders. It lists chang
 
 [Read the Skillstore listing](https://skillstore.io/skills/mannalex2001-diffrail-cite-swap) or [get the free offline exercises](https://github.com/Mannalex2001/diffrail-checks/releases/latest). The attached ZIP includes a blank review card for this example.
 
+## Worked example
+
+**Can the same keys hide a missing citation?**
+
+Before, line 1 ends with `\cite{north,south}` and line 2 ends with `\cite{north}`. After editing, only line 1 has a citation. The distinct keys still match. The count for `north` drops from two to one. Review the second claim with the author before restoring the citation.
+
 ## Optional command-line tool
 
 Compare two project folders, locate changed citation counts by source line and check protected files with [LaTeX Revision Check · US$12](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=cards_diffrail-cite-swap). This is a separate one-time purchase. The plugin below stays free.
+
+For two checks, individual kits cost US$24 or US$27. For all three, the [US$29 toolkit](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=all_from_cite-swap) includes handoff, layout and citation checks. It saves US$10 over buying all three separately.
 
 ## Install just this skill
 

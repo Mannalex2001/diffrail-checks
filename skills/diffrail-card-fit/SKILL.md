@@ -13,3 +13,5 @@ Use the supplied screenshot or a permitted local preview. Keep actual wording, w
 4. Choose the smallest appropriate change. A flex item with an automatic minimum may need min-inline-size set to zero. A flexible grid track may need minmax(0, 1fr). An unbreakable identifier may need overflow-wrap set to anywhere. Preserve the meaning of the title and the full price.
 
 Report the exact label, width, evidence and proposed change. Only apply edits when requested. After a change, retest the same label and width with the same fonts. Flag an untested fix explicitly.
+
+[Worked example for readers — Does 90 px of overflow prove a price collision?](README.md#worked-example)

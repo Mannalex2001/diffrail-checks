@@ -22,9 +22,17 @@ For a real handoff, use an immutable build ID. Keep the test suite version, conf
 
 [Read the Skillstore listing](https://skillstore.io/skills/mannalex2001-diffrail-test-receipt) or [get the free offline exercises](https://github.com/Mannalex2001/diffrail-checks/releases/latest). The attached ZIP includes a blank review card for this example.
 
+## Worked example
+
+**Which build needs the rerun?**
+
+Two files both say `STALE`. Read the target first. For `target-v19_pass-v18`, repeat `checkout.total` on demo-v19. For `target-v18_pass-v19`, repeat it on demo-v18. A newer pass alone cannot cover a rollback. The free example lets you save both notes without running a test.
+
 ## Optional command-line tool
 
 Compare a JSON checklist with a test record and export a Markdown or JSON handoff with [Agent Handoff Check · US$12](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=cards_diffrail-test-receipt). This is a separate one-time purchase. The plugin below stays free.
+
+For two checks, individual kits cost US$24 or US$27. For all three, the [US$29 toolkit](https://diffrail-tools-shop.fourthwall.com/products/diffrail-toolkit?utm_source=github&utm_medium=skill_readme&utm_campaign=diffrail&utm_content=all_from_test-receipt) includes handoff, layout and citation checks. It saves US$10 over buying all three separately.
 
 ## Install just this skill
 
