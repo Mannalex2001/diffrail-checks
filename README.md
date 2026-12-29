@@ -16,6 +16,8 @@ Open **Review note** under any result to preview or save a plain text summary fo
 
 ## Full tools
 
+Before you buy, inspect a worked report and the setup requirements for each kit. See [a missing second citation](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/#sample-report), [three stale passes](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/#sample-report) or [a 24 px price overlap](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/#sample-report).
+
 The browser checks are free. Each optional kit is a one-time download for your computer. You can use it without an AI subscription.
 
 | Kit | Setup | What we saw with the included examples |

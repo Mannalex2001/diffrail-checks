@@ -90,6 +90,16 @@ footer .kit-choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;m
 <footer>
 <p><strong>Demo limits</strong> · One fictional check and two builds. This page compares records locally. It never runs tests, opens your repository or grants release approval.</p>
 <p><strong>Full kit</strong> · Compare your own checklist and run record, flag skipped or missing checks, and export a rerun list in Markdown or JSON.</p>
+<aside id="sample-report" aria-label="Full kit example" style="background:#f4f8f6;color:#163632;padding:14px 16px;border-left:3px solid #217052;margin:16px 0;overflow-wrap:anywhere">
+<p><b>Full kit · Fictional example</b></p>
+<p style="font-size:17px;font-weight:600">All three tests passed on the wrong build.</p>
+<pre style="font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere">Target demo-v19 · Passes on demo-v18
+cart.add           STALE
+checkout.total     STALE
+receipt.export     STALE</pre>
+<p>Zero of three passes cover this build. Repeat those checks on demo-v19 before relying on the results. The kit reads records and never runs tests.</p>
+<p><b>What you need</b> · Python 3.10+, a terminal, a JSON checklist and a separate JSON run record.</p>
+</aside>
 <div class="kit-choice"><a href="https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=diffrail_demos&amp;utm_medium=referral&amp;utm_campaign=diffrail&amp;utm_content=result_agent-handoff-check" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View full kit · US$12 ↗</a><span>One-time download · Python 3.10+</span></div>
 <p>Opens Fourthwall in a new tab. Your demo inputs stay here.</p>
 <details class="kit-guide" style="border-top:1px solid currentColor;margin-top:18px;padding-top:12px">
