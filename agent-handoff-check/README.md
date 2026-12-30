@@ -2,6 +2,18 @@
 
 A teammate leaves a passing test result. The next build arrives. Does the pass still cover the code you are handing over?
 
+## Which build passed?
+
+Choose **New build**, open **Review note** and save the fictional JSON. A pass on demo-v18 stays attached to that build. The target demo-v19 still needs a run.
+
+| Scenario | receipt.build | receipt.outcome | coverage | targetOutcome |
+| --- | --- | --- | --- | --- |
+| New build | demo-v18 | PASS | STALE | UNKNOWN |
+| Fresh pass | demo-v19 | PASS | MATCH | PASS |
+| Missing receipt | null | UNKNOWN | MISSING | UNKNOWN |
+
+The file describes the selected example only. There is no original receipt file to authenticate. The demo runs offline and never executes a test.
+
 ## Try it in your browser
 
 Download [index.html](index.html) and open it locally with JavaScript enabled. Pick a scenario, or change the current build and test receipt independently. The result updates immediately.

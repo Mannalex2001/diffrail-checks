@@ -86,6 +86,9 @@ footer .kit-choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;m
 <pre id="note"></pre>
 <p>Filename · <code id="filename" style="overflow-wrap:anywhere"></code></p>
 <button type="button" id="save">Save review note (.txt)</button>
+<p><strong>JSON for a teammate</strong> · The recorded pass belongs to the receipt build. If the receipt is missing or stale, the target outcome stays UNKNOWN.</p>
+<pre id="jsonNote"></pre>
+<button type="button" id="saveJson">Save fictional example (.json)</button>
 </details>
 <footer>
 <p><strong>Demo limits</strong> · One fictional check and two builds. This page compares records locally. It never runs tests, opens your repository or grants release approval.</p>
@@ -111,17 +114,20 @@ receipt.export     STALE</pre>
 </main>
 <script>
 const review=document.getElementById('review'), note=document.getElementById('note');
-document.getElementById('save').onclick=()=>{
-  const url=URL.createObjectURL(new Blob([note.textContent+'\n'],{type:'text/plain;charset=utf-8'}));
+function downloadNote(content, filename, type){
+  const url=URL.createObjectURL(new Blob([content+'\n'],{type}));
   const link=document.createElement('a');
   link.href=url;
-  link.download=byId('filename').textContent;
+  link.download=filename;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-};
+}
 const byId = id => document.getElementById(id);
+byId('save').onclick=()=>downloadNote(note.textContent, byId('filename').textContent, 'text/plain;charset=utf-8');
+byId('saveJson').onclick=()=>downloadNote(byId('jsonNote').textContent,
+  byId('filename').textContent.replace(/\.txt$/,'.json'), 'application/json');
 const build = byId('build'), test = byId('test');
 const presets = document.querySelectorAll('.presets button');
 function render(){
@@ -146,6 +152,12 @@ function render(){
     'Next step: '+byId('action').textContent,
     'Fictional records only. No test was run.'
   ].join('\n');
+  byId('jsonNote').textContent=JSON.stringify({
+    fictional:true, testRunByDemo:false, check:'checkout.total',
+    targetBuild:current, receipt:{build:receipt || null, outcome:receipt ? 'PASS' : 'UNKNOWN'},
+    coverage:state, targetOutcome:matching ? 'PASS' : 'UNKNOWN',
+    nextStep:byId('action').textContent
+  },null,2);
   review.hidden=false;
   for(const button of presets){
     button.setAttribute('aria-pressed',String(button.dataset.build === current && button.dataset.test === receipt));
