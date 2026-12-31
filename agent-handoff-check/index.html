@@ -79,6 +79,7 @@ footer .kit-choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;m
 <span id="status">STALE</span>
 <h2 id="headline">The pass belongs to another build.</h2>
 <p id="reason">The receipt names demo-v18. The handoff names demo-v19.</p>
+<p id="verification">Verification pending for demo-v19.</p>
 <p id="action">Repeat checkout.total on demo-v19 and save the result.</p>
 </section>
 <details id="review" hidden>
@@ -142,6 +143,9 @@ function render(){
   byId('reason').textContent = matching ? 'Both the receipt and the handoff name ' + current + '.' :
     receipt ? 'The receipt names ' + receipt + '. The handoff names ' + current + '.' :
     'There is no recorded result for checkout.total on ' + current + '.';
+  byId('verification').textContent = matching ?
+    'Pass recorded for '+current+'. Release approval still needs review.' :
+    'Verification pending for '+current+'.';
   byId('action').textContent = matching ? 'Keep this receipt for review with the rest of the checklist.' :
     (receipt ? 'Repeat' : 'Run') + ' checkout.total on ' + current + ' and save the result.';
   byId('filename').textContent='checkout.total_target-'+current.slice(5)+'_pass-'+(receipt.slice(5)||'none')+'_'+state+'.txt';
@@ -149,6 +153,7 @@ function render(){
     'DiffRail demo | checkout.total | '+state,
     'Target build: '+current,
     'Recorded pass: '+(receipt || 'No receipt'),
+    byId('verification').textContent,
     'Next step: '+byId('action').textContent,
     'Fictional records only. No test was run.'
   ].join('\n');
