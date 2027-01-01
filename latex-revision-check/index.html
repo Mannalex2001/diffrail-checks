@@ -58,14 +58,14 @@ A second mention cites \cite{fern2025}.</textarea></label>
 <label>After<textarea id="b" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="20000">The revision uses a different pair \cite{fern2025,drift2026}.
 The second mention was removed.</textarea></label></section>
 <button id="compare">Compare keys</button><button id="reset">Reset example</button>
-<article aria-live="polite"><h2 id="heading"></h2>
+<article aria-live="polite"><h2 id="heading"></h2><p id="mentions"></p>
 <div class="results"><div><h3>Removed</h3><output id="removed"></output></div><div><h3>Added</h3><output id="added"></output></div><div><h3>Still present</h3><output id="same"></output></div></div></article>
 <details id="review" hidden>
 <summary>Review note · Preview and save</summary>
 <pre id="note"></pre>
 <button type="button" id="save">Save review note (.txt)</button>
 </details>
-<footer><p><strong>Sample limits</strong> · 20,000 characters per box. Plain literal keys only. Examples in comments or verbatim text can be counted. No check for repeated mentions, notes, aliases or custom commands.</p>
+<footer><p><strong>Sample limits</strong> · 20,000 characters per box. Plain literal keys only. Examples in comments or verbatim text can be counted. The total counts each plain key occurrence, including repeats. Equal totals can hide changes to individual keys. Check optional notes, aliases and custom commands manually.</p>
 <p><strong>Full Python kit</strong> · Compare two folders, spot frequency changes, see line numbers, check protected files and export JSON.</p>
 <p>The check runs locally without network requests or browser storage. Keep confidential text on a trusted device.</p><aside id="sample-report" aria-label="Full kit example" style="background:#f4f8f6;color:#163632;padding:14px 16px;border-left:3px solid #217052;margin:16px 0;overflow-wrap:anywhere">
 <p><b>Full kit · Fictional example</b></p>
@@ -100,35 +100,40 @@ document.getElementById('save').onclick=()=>{
 const get=id=>document.getElementById(id);
 function keys(text){
  const result=new Set();
+ let count=0;
  for(const m of text.matchAll(/\\cite\s*\{([^{}\\]+)\}/g)){
   for(const raw of m[1].split(',')){
    const key=raw.trim();
-   if(key && !/[\s%#*]/.test(key)) result.add(key);
+   if(key && !/[\s%#*]/.test(key)) { result.add(key); count++; }
   }
  }
- return result;
+ return {distinct:result,count};
 }
 function compare(){
- const a=keys(get('a').value), b=keys(get('b').value);
+ const {distinct:a,count:before}=keys(get('a').value);
+ const {distinct:b,count:after}=keys(get('b').value);
  const removed=[...a].filter(k=>!b.has(k)),added=[...b].filter(k=>!a.has(k)),same=[...a].filter(k=>b.has(k));
  get('heading').textContent=(a.size+b.size===0)?'No plain citation keys detected':'Distinct keys: '+a.size+' → '+b.size+'  ·  '+(removed.length+added.length)+' added or removed';
+ get('mentions').textContent='Total key mentions: '+before+' → '+after+
+   (before!==after && removed.length+added.length===0 ? ' · Same keys, different counts. Check repeated citations.' : '');
  for(const [id,vals] of Object.entries({removed,added,same})) get(id).textContent=vals.length ? vals.sort().join('\n') : '—';
  // Limit exported identifiers to plain key characters, even if the input includes markup.
  const list=items=>items.map(k=>/^[A-Za-z0-9][A-Za-z0-9_:.+-]{0,119}$/.test(k)?k:'[key omitted]').join(', ')||'none';
  note.textContent=[
    'DiffRail demo | LaTeX citation review',
    get('heading').textContent,
+   get('mentions').textContent,
    'Removed: '+list(removed),
    'Added: '+list(added),
    'Next step: '+(removed.length+added.length
      ? 'Confirm each change against the drafts and bibliography.'
      : 'Check repeated mentions and unsupported commands manually.'),
-   'Only distinct plain \\cite keys were compared. Comments may count. Sources were not verified.'
+   'Only plain \\cite keys and total mentions were compared. Comments may count. Sources were not verified.'
  ].join('\n');
  review.hidden=false;
 }
 get('compare').onclick=compare;
 get('reset').onclick=()=>{for(const id of ['a','b']) get(id).value=get(id).defaultValue;compare()};
-for(const id of ['a','b']) get(id).oninput=()=>{review.hidden=true;note.textContent='';get('heading').textContent='Compare again to refresh the result'; for(const o of document.querySelectorAll('output'))o.textContent='—'};
+for(const id of ['a','b']) get(id).oninput=()=>{review.hidden=true;note.textContent='';get('mentions').textContent='';get('heading').textContent='Compare again to refresh the result'; for(const o of document.querySelectorAll('output'))o.textContent='—'};
 compare();
 </script></body></html>

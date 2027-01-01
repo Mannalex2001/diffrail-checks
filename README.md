@@ -2,13 +2,15 @@
 
 [繁體中文試用指南 · 測試交接、雙語排版、LaTeX 引用](https://mannalex2001.github.io/diffrail-checks/zh-hant/)
 
-Can you trust a test result after a rebuild? Does a translated label still fit? Did a citation vanish during editing? Try each check in your browser with a fictional example.
+Try these three review questions with fictional data. Each browser example works without a login. The optional paid kits check your own local projects.
 
 | Free demo | Try this | Full kit |
 | --- | --- | --- |
-| [Agent Handoff Check](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/) | Switch from **New build** to **Fresh pass**. The receipt changes from `STALE` to `MATCH`. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_table_agent-handoff-check) |
-| [Multilingual Layout Check](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) | Select **Long code**. Compare the clipped pixels in the single line with the wrapping card. | [US$15 · View kit](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_table_multilingual-layout-check) |
+| [Agent Handoff Check](https://mannalex2001.github.io/diffrail-checks/agent-handoff-check/) | Choose **New build**. In the JSON preview, why can `receipt.outcome` be `PASS` while `targetOutcome` is `UNKNOWN`? Switch to **Fresh pass** to check. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/agent-handoff-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_table_agent-handoff-check) |
+| [Multilingual Layout Check](https://mannalex2001.github.io/diffrail-checks/multilingual-layout-check/) | Select **Long code**. Can you still read the last four characters? Compare the single line with the wrapping card at the same width. | [US$15 · View kit](https://diffrail-tools-shop.fourthwall.com/products/multilingual-layout-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_table_multilingual-layout-check) |
 | [LaTeX Revision Check](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/) | Select **Compare keys**. Both excerpts have two keys, yet `cloud2024` disappears and `drift2026` appears. | [US$12 · View kit](https://diffrail-tools-shop.fourthwall.com/products/latex-revision-check?utm_source=github&utm_medium=readme&utm_campaign=diffrail&utm_content=demo_table_latex-revision-check) |
+
+**Can you spot a missing citation after the keys match?** In the [live LaTeX demo](https://mannalex2001.github.io/diffrail-checks/latex-revision-check/), change `drift2026` to `cloud2024` in **After**. Compare again. The list of changes clears, yet the total drops from three mentions to two. Read the second sentence to see why.
 
 Open **Review note** under any result to preview or save a plain text summary for a teammate. A handoff note identifies the build to retest. A layout note records the browser width and the measured overflow without the product name. A citation note lists changed keys without the surrounding prose. Check the note before sharing it.
 
@@ -99,6 +101,6 @@ Prefer a terminal? Download [try_handoff.py](agent-handoff-check/try_handoff.py)
 
 - **[Handoff](agent-handoff-check/README.md)** compares one fictional result against two builds. It never runs tests or approves releases. The Python kit reads your JSON checklist and test record, then exports a Markdown or JSON handoff.
 - **[Layout](multilingual-layout-check/README.md)** measures two sample cards at your current width. Fonts and window size affect the result. The full kit uses Node.js 20+ and Playwright to inspect your local grids at ten widths. Initial setup downloads Playwright and Chromium.
-- **[LaTeX](latex-revision-check/README.md)** compares distinct keys in plain `\cite{one,two}` commands. Comments can count and repeated mentions collapse into one key. The Python kit compares folders, locates source lines, counts mentions and checks protected files.
+- **[LaTeX](latex-revision-check/README.md)** compares distinct keys in plain `\cite{one,two}` commands. The live demo also totals mentions. Comments can count. The Python kit compares folders, locates source lines, counts mentions and checks protected files.
 
 The demos run locally. Shop links open Fourthwall, where the store uses Google Analytics. These links identify the demo or documentation page and product. They never include your inputs or review notes. Use a trusted browser for private text. Review findings before making a release or submission decision.
