@@ -1,0 +1,60 @@
+DiffRail | Three review cards for a second pair of eyes
+
+Extract the ZIP. Open index.html in a browser and pick one demo.
+You can disconnect first. Use the fictional examples below. Copy one
+blank card into a local issue draft. Replace the brackets after testing.
+Keep unpublished text, private paths and credentials out of shared notes.
+
+01  Did the test cover this build?
+
+Choose New build. The checkout.total receipt names demo-v18, so it is
+STALE for demo-v19. Choose Missing receipt. MISSING means you lack
+evidence. Choose Fresh pass to see MATCH for demo-v19. The demo only
+switches example records. To close a real issue, run the test on the
+target build and record the actual outcome, even if it fails.
+
+Open Review note and save the JSON. Compare receipt.build with
+targetBuild. If the receipt is missing, its build is null. If the
+builds differ, even a recorded PASS leaves targetOutcome UNKNOWN.
+
+  Coverage [MATCH / STALE / MISSING]  Target outcome [          ]
+  Target build [        ]  Test [                 ]
+  Receipt build or missing [        ]  Actual outcome [           ]
+  Evidence still needed [                                        ]
+  Retest owner [             ]  Retested on [                    ]
+
+02  Can the buyer read the entire label?
+
+Choose Long code. Open Review note. Compare Single line with Wrapping
+allowed at the same width. Resize and repeat. Record the measured CSS
+pixels, since fonts and widths change the result. If both fit, record
+that result. On your real page, check the price and button separately.
+
+  Browser [             ]  Locale [       ]  Zoom [      ]
+  Width [     ] CSS px  Single line [          ]  Wrapped [       ]
+  Width [     ] CSS px  Single line [          ]  Wrapped [       ]
+  Price and button still visible? [        ]  Next check [       ]
+
+03  Did the same two references survive?
+
+Choose Reset example and Compare keys. The distinct count stays at
+two. cloud2024 disappears, drift2026 appears and fern2025 remains.
+Replace drift2026 with cloud2024 in After and compare again. The sets
+now agree. Total key mentions still fall from 3 to 2. The second
+mention of fern2025 is missing.
+
+Try a counterexample. Keep cloud2024 in the first sentence of After.
+Replace the second sentence of After with this fictional line:
+
+  The next sentence cites \cite{cloud2024}.
+
+Compare again. Both drafts now have two distinct keys and three
+mentions, yet the second sentence points to a different source.
+Equal totals cannot establish that a claim kept its reference.
+Read the changed sentence and check the source before accepting it.
+
+  Removed [                    ]  Added [                       ]
+  Mentions before [    ]  After [    ]  Same sources? [          ]
+  Repeated mentions checked at [                                ]
+  Intended change? [         ]  Source checked? [               ]
+  Reviewer decision and reason [                                ]

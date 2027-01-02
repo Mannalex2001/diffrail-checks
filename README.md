@@ -14,7 +14,7 @@ Try these three review questions with fictional data. Each browser example works
 
 Open **Review note** under any result to preview or save a plain text summary for a teammate. A handoff note identifies the build to retest. A layout note records the browser width and the measured overflow without the product name. A citation note lists changed keys without the surrounding prose. Check the note before sharing it.
 
-[Download the free offline review cards and examples](https://github.com/Mannalex2001/diffrail-checks/releases/latest). Under **Assets**, choose `diffrail-free-*.zip`. Extract it and open `REVIEW-CARDS.txt` beside `index.html`. The three blank cards give you a place to record a retest, two layout measurements or a citation decision.
+[Download the free offline review cards and examples](https://github.com/Mannalex2001/diffrail-checks/releases/latest). Under **Assets**, choose `diffrail-free-*.zip`. Extract it and open `REVIEW-CARDS.txt` beside `index.html`. Already cloned the repository? Open [the review cards](REVIEW-CARDS.txt) beside the local demo. The third card shows how two drafts can have the same keys and counts while citing different sources in one sentence.
 
 ## Full tools
 
